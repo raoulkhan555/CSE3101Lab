@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Todo Application{% endblock %}</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:850px;margin:35px auto;padding:0 18px;color:#222}
+nav a{margin-right:15px}.task{border:1px solid #ddd;padding:14px;margin:12px 0;border-radius:5px}
+label{display:block;margin-top:14px}input[type=text],textarea{width:100%;padding:9px;box-sizing:border-box}
+button,.button{padding:8px 13px;border:1px solid #555;border-radius:4px;background:#f4f4f4;color:#111;text-decoration:none;cursor:pointer}
+.messages{background:#eef7ee;padding:10px}.errorlist{color:#b00020}.done{color:green}
+</style></head>
+<body>
+<nav><a href="{% url 'task_list' %}">All tasks</a><a href="{% url 'task_create' %}">Add task</a></nav>
+{% if messages %}<ul class="messages">{% for message in messages %}<li>{{ message }}</li>{% endfor %}</ul>{% endif %}
+{% block content %}{% endblock %}
+</body></html>
